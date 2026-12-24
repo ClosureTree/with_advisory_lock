@@ -16,17 +16,15 @@ Gem::Specification.new do |spec|
   spec.files         = `git ls-files`.split($INPUT_RECORD_SEPARATOR)
   spec.require_paths = %w[lib]
   spec.metadata      = { 'rubygems_mfa_required' => 'true' }
-  spec.required_ruby_version = '>= 3.3.0'
+  spec.required_ruby_version = '>= 4.0'
   spec.metadata['yard.run'] = 'yri'
 
   spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = 'https://github.com/ClosureTree/with_advisory_lock'
   spec.metadata['changelog_uri'] = 'https://github.com/ClosureTree/with_advisory_lock/blob/master/CHANGELOG.md'
 
-  spec.add_dependency 'activerecord', '>= 7.2'
+  spec.add_dependency 'activerecord', '>= 8.1'
 
-  spec.add_development_dependency 'maxitest', '6.2.0'
-  spec.add_development_dependency 'minitest-reporters'
   spec.add_development_dependency 'mocha'
   spec.add_development_dependency 'yard'
 end

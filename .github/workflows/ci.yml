@@ -12,7 +12,7 @@ concurrency:
 jobs:
   minitest:
     runs-on: ubuntu-latest
-    name: CI Ruby ${{ matrix.ruby }} / Rails ${{ matrix.rails }}
+    name: Ruby 4.0 / Rails ${{ matrix.rails }}
     services:
       postgres:
         image: 'postgres:17-alpine'
@@ -54,22 +54,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby:
-          - '3.3'
-          - '3.4'
-          - '4.0'
-          - 'truffleruby'
-        rails:
-          - 7.2
-          - "8.0"
-          - "8.1"
-          - "edge"
-        exclude:
-          # TruffleRuby doesn't support Rails edge yet
-          - ruby: 'truffleruby'
-            rails: "edge"
+        rails: ['8.1', 'edge']
     env:
-      ACTIVERECORD_VERSION: ${{ matrix.rails }}
+      RAILS_VERSION: ${{ matrix.rails }}
       RAILS_ENV: test
     steps:
       - name: Checkout
@@ -78,7 +65,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ${{ matrix.ruby }}
+          ruby-version: '4.0'
           bundler-cache: true
           rubygems: latest
 
@@ -89,7 +76,7 @@ jobs:
           DATABASE_URL_PG: postgres://with_advisory:with_advisory_pass@localhost:${{ job.services.postgres.ports[5432] }}/with_advisory_lock_test
           DATABASE_URL_MYSQL: mysql2://with_advisory:with_advisory_pass@127.0.0.1:${{ job.services.mysql.ports[3306] }}/with_advisory_lock_test
           # Trilogy doesn't support TruffleRuby
-          DATABASE_URL_TRILOGY: ${{ matrix.ruby != 'truffleruby' && format('trilogy://with_advisory:with_advisory_pass@127.0.0.1:{0}/with_advisory_lock_trilogy_test', job.services.mariadb.ports[3306]) || '' }}
+          DATABASE_URL_TRILOGY: trilogy://with_advisory:with_advisory_pass@127.0.0.1:${{ job.services.mariadb.ports[3306] }}/with_advisory_lock_trilogy_test
         run: |
           cd test/dummy
           bundle exec rake db:test:prepare
@@ -99,6 +86,6 @@ jobs:
           DATABASE_URL_PG: postgres://with_advisory:with_advisory_pass@localhost:${{ job.services.postgres.ports[5432] }}/with_advisory_lock_test
           DATABASE_URL_MYSQL: mysql2://with_advisory:with_advisory_pass@127.0.0.1:${{ job.services.mysql.ports[3306] }}/with_advisory_lock_test
           # Trilogy doesn't support TruffleRuby
-          DATABASE_URL_TRILOGY: ${{ matrix.ruby != 'truffleruby' && format('trilogy://with_advisory:with_advisory_pass@127.0.0.1:{0}/with_advisory_lock_trilogy_test', job.services.mariadb.ports[3306]) || '' }}
+          DATABASE_URL_TRILOGY: trilogy://with_advisory:with_advisory_pass@127.0.0.1:${{ job.services.mariadb.ports[3306] }}/with_advisory_lock_trilogy_test
           WITH_ADVISORY_LOCK_PREFIX: ${{ github.run_id }}
-        run: bin/rails test
+        run: bundle exec rake test
