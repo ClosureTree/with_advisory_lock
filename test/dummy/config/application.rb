@@ -15,7 +15,7 @@ module TestSystemApp
     config.load_defaults [Rails::VERSION::MAJOR, Rails::VERSION::MINOR].join('.')
     config.eager_load = true
 
-    # Ignore trilogy models when DATABASE_URL_TRILOGY is not set (e.g., TruffleRuby)
+    # Ignore Trilogy models when DATABASE_URL_TRILOGY is not set
     unless ENV['DATABASE_URL_TRILOGY'] && !ENV['DATABASE_URL_TRILOGY'].empty?
       config.autoload_lib(ignore: %w[])
       initializer 'ignore_trilogy_models', before: :set_autoload_paths do |app|
@@ -37,6 +37,6 @@ module TestSystemApp
     config.active_record.timestamped_migrations = false
 
     # Disable automatic database setup since we handle it manually
-    config.active_record.maintain_test_schema = false if config.respond_to?(:active_record)
+    config.active_record.maintain_test_schema = false
   end
 end

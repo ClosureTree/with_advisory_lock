@@ -22,24 +22,13 @@ ActiveSupport.on_load :active_record do
   ActiveRecord::Base.include WithAdvisoryLock::Concern
 end
 
-# JRuby compatibility handling
-if RUBY_ENGINE == 'jruby'
-  require 'with_advisory_lock/jruby_adapter'
-  WithAdvisoryLock::JRubyAdapter.install!
-  # Don't set up the standard hooks for JRuby
-else
-  # Standard adapter injection for MRI and TruffleRuby
-  ActiveSupport.on_load :active_record_postgresqladapter do
-    prepend WithAdvisoryLock::CoreAdvisory
-    prepend WithAdvisoryLock::PostgreSQLAdvisory
-  end
+ActiveSupport.on_load :active_record_postgresqladapter do
+  prepend WithAdvisoryLock::CoreAdvisory
+  prepend WithAdvisoryLock::PostgreSQLAdvisory
+end
 
-  ActiveSupport.on_load :active_record_mysql2adapter do
-    prepend WithAdvisoryLock::CoreAdvisory
-    prepend WithAdvisoryLock::MySQLAdvisory
-  end
-
-  ActiveSupport.on_load :active_record_trilogyadapter do
+%i[active_record_mysql2adapter active_record_trilogyadapter].each do |hook|
+  ActiveSupport.on_load hook do
     prepend WithAdvisoryLock::CoreAdvisory
     prepend WithAdvisoryLock::MySQLAdvisory
   end
