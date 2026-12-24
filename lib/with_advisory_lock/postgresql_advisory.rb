@@ -147,24 +147,8 @@ module WithAdvisoryLock
 
     def execute_advisory(function, lock_keys, lock_name, blocking: false)
       sql = prepare_sql(function, lock_keys, lock_name)
-      if blocking
-        # Blocking locks return void - if the query executes successfully, the lock was acquired.
-        # Rails 8.2+ uses lazy transaction materialization. We must use materialize_transactions: true
-        # to ensure the transaction is started on the database before acquiring the lock,
-        # otherwise the lock won't actually block other connections.
-        if respond_to?(:internal_exec_query, true)
-          # Rails < 8.2
-          query_value(sql)
-        else
-          # Rails 8.2+ - use query_all with materialize_transactions: true
-          send(:query_all, sql, 'AdvisoryLock', materialize_transactions: true)
-        end
-        true
-      else
-        # Non-blocking try locks return boolean
-        result = query_value(sql)
-        LOCK_RESULT_VALUES.include?(result)
-      end
+      result = query_value(sql, 'AdvisoryLock', materialize_transactions: true)
+      blocking || LOCK_RESULT_VALUES.include?(result)
     end
 
     def prepare_sql(function, lock_keys, lock_name)
