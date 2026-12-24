@@ -24,7 +24,6 @@ class GemTestCase < ActiveSupport::TestCase
       abort "Missing required environment variable: #{var}" if ENV[var].nil? || ENV[var].empty?
     end
 
-    # Trilogy is optional (not supported on TruffleRuby)
     if ENV['DATABASE_URL_TRILOGY'].nil? || ENV['DATABASE_URL_TRILOGY'].empty?
       puts 'DATABASE_URL_TRILOGY not set, skipping Trilogy tests'
     end

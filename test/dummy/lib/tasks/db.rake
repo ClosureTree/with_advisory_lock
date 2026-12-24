@@ -14,7 +14,7 @@ namespace :db do
       load Rails.root.join('db', 'secondary_schema.rb')
       puts 'MySQL database schema loaded'
 
-      # Setup Trilogy database (MariaDB) - optional, not supported on TruffleRuby
+      # Setup optional Trilogy database (MariaDB)
       if ENV['DATABASE_URL_TRILOGY'] && !ENV['DATABASE_URL_TRILOGY'].empty?
         ActiveRecord::Base.establish_connection(:trilogy)
         load Rails.root.join('db', 'trilogy_schema.rb')
