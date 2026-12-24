@@ -1,7 +1,7 @@
 .PHONY: test
 
 test: setup-db
-	bin/rails test
+	bundle exec rake test
 
 setup-db:
 	docker compose up -d

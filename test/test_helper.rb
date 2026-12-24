@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'benchmark'
 require 'securerandom'
 
 ENV['RAILS_ENV'] = 'test'
@@ -12,11 +13,10 @@ require_relative 'dummy/config/environment'
 require 'rails/test_help'
 
 require 'with_advisory_lock'
-require 'maxitest/autorun'
 require 'mocha/minitest'
 
 class GemTestCase < ActiveSupport::TestCase
-  parallelize(workers: 1)
+  parallelize(workers: 1, parallelize_databases: false)
 
   def self.startup
     # Validate required environment variables
