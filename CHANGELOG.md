@@ -1,5 +1,27 @@
 ## Changelog
 
+## [8.0.0](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v7.6.0...with_advisory_lock/v8.0.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop legacy JDBC hooks and check latest JRuby and TruffleRuby ([#153](https://github.com/ClosureTree/with_advisory_lock/issues/153))
+* require Ruby 4 and Active Record 8.1 and run tests with padded_cell ([#151](https://github.com/ClosureTree/with_advisory_lock/issues/151))
+
+### Features
+
+* require Ruby 4 and Active Record 8.1 and run tests with padded_cell ([#151](https://github.com/ClosureTree/with_advisory_lock/issues/151)) ([bdd4806](https://github.com/ClosureTree/with_advisory_lock/commit/bdd480666a434426daaf7dc0ec387efc37fd84ac))
+
+
+### Bug Fixes
+
+* hold transaction-level try locks until the transaction ends on Rails 8.2+ ([#150](https://github.com/ClosureTree/with_advisory_lock/issues/150)) ([00804b0](https://github.com/ClosureTree/with_advisory_lock/commit/00804b0a70a067c1dc1feb4e88034114f63d609d))
+
+
+### Code Refactoring
+
+* drop legacy JDBC hooks and check latest JRuby and TruffleRuby ([#153](https://github.com/ClosureTree/with_advisory_lock/issues/153)) ([9f9c278](https://github.com/ClosureTree/with_advisory_lock/commit/9f9c278155b238d477d3c8dbc59cfb505f9fe945))
+
 ## [7.6.0](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v7.5.0...with_advisory_lock/v7.6.0) (2026-08-05)
 
 
