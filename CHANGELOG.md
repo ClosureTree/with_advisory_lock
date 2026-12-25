@@ -1,5 +1,12 @@
 ## Changelog
 
+## [8.0.1](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v8.0.0...with_advisory_lock/v8.0.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* round fractional timeouts up on MySQL ([#154](https://github.com/ClosureTree/with_advisory_lock/issues/154)) ([b97c345](https://github.com/ClosureTree/with_advisory_lock/commit/b97c3453134068cea761d50e7fc58ed1b425462f))
+
 ## [8.0.0](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v7.6.0...with_advisory_lock/v8.0.0) (2026-12-24)
 
 
