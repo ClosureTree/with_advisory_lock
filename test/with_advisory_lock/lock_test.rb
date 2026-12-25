@@ -188,6 +188,14 @@ class MySQLLockTest < GemTestCase
     assert model_class.connection.supports_database_timeout?
   end
 
+  test 'mysql rounds a fractional timeout up to a whole second' do
+    { 0 => 0, 0.2 => 1, 1 => 1, 1.5 => 2 }.each do |timeout_seconds, seconds|
+      assert_queries_match(/GET_LOCK\(.*, #{seconds}\)/, include_schema: true) do
+        model_class.with_advisory_lock('fractional', timeout_seconds: timeout_seconds) {}
+      end
+    end
+  end
+
   test 'mysql uses native timeout instead of polling' do
     # This test verifies that MySQL bypasses Ruby-level polling
     # when timeout is specified, relying on GET_LOCK's native timeout
