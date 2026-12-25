@@ -24,7 +24,7 @@ module WithAdvisoryLock
       mysql_timeout = case timeout_seconds
                       when nil then 31_536_000 # 1 year in seconds
                       when 0 then 0
-                      else timeout_seconds.to_i
+                      else timeout_seconds.ceil
                       end
 
       execute_successful?("GET_LOCK(#{quote(lock_keys.first)}, #{mysql_timeout})")
