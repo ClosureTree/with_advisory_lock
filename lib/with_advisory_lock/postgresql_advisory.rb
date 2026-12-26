@@ -83,6 +83,8 @@ module WithAdvisoryLock
     # This queries pg_locks directly instead of trying to acquire the lock
     def advisory_lock_exists_for?(lock_name, shared: false)
       lock_keys = lock_keys_for(lock_name)
+      # Shared locks count as well, unless only they are asked for
+      modes = shared ? %w[ShareLock] : %w[ExclusiveLock ShareLock]
 
       query = <<~SQL.squish
         SELECT 1 FROM pg_locks
@@ -90,7 +92,7 @@ module WithAdvisoryLock
           AND database = (SELECT oid FROM pg_database WHERE datname = CURRENT_DATABASE())
           AND classid = #{lock_keys.first}
           AND objid = #{lock_keys.last}
-          AND mode = '#{shared ? 'ShareLock' : 'ExclusiveLock'}'
+          AND mode IN (#{modes.map { |mode| quote(mode) }.join(',')})
           AND granted
         LIMIT 1
       SQL

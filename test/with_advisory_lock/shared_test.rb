@@ -97,6 +97,26 @@ class PostgreSQLSharedLocksTest < GemTestCase
     two.cleanup!
   end
 
+  test 'advisory_lock_exists? returns true for shared locks' do
+    one = SharedTestWorker.new(Tag, true)
+    assert_predicate(one, :locked?)
+
+    assert(Tag.advisory_lock_exists?('test'))
+    assert(Tag.advisory_lock_exists?('test', shared: true))
+
+    one.cleanup!
+  end
+
+  test 'advisory_lock_exists? with shared ignores exclusive locks' do
+    one = SharedTestWorker.new(Tag, false)
+    assert_predicate(one, :locked?)
+
+    assert(Tag.advisory_lock_exists?('test'))
+    refute(Tag.advisory_lock_exists?('test', shared: true))
+
+    one.cleanup!
+  end
+
 end
 
 class MySQLSharedLocksTest < GemTestCase
