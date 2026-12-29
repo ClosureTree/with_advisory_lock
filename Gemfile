@@ -24,5 +24,5 @@ end
 
 group :test do
   gem 'benchmark'
-  gem 'padded_cell', '~> 0.5.1', require: false
+  gem 'padded_cell', '~> 0.6.0', require: false
 end
