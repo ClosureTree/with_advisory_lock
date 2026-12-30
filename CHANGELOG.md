@@ -1,5 +1,12 @@
 ## Changelog
 
+## [8.0.2](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v8.0.1...with_advisory_lock/v8.0.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* count shared locks in advisory_lock_exists? ([#156](https://github.com/ClosureTree/with_advisory_lock/issues/156)) ([ce5a3dd](https://github.com/ClosureTree/with_advisory_lock/commit/ce5a3ddde99b09ef81e1edff5ec5fff1ebacccdb))
+
 ## [8.0.1](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v8.0.0...with_advisory_lock/v8.0.1) (2026-12-25)
 
 
