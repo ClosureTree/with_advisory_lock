@@ -200,6 +200,22 @@ class PostgreSQLBlockingTimeoutTest < GemTestCase
     end
     assert elapsed < 1.0, "expected immediate return, waited #{elapsed}s"
   end
+
+  test 'blocking lock does not wait forever with a negative or tiny timeout' do
+    hold_lock_elsewhere
+    # A lock attempt without a limit succeeds after this
+    releaser = Thread.new do
+      sleep 2
+      @release = true
+    end
+
+    [-1, 0.0001].each do |timeout_seconds|
+      result = Tag.with_advisory_lock(@lock_name, blocking: true, timeout_seconds: timeout_seconds) { 'unreachable' }
+      assert_equal false, result
+    end
+  ensure
+    releaser&.kill
+  end
 end
 
 # Deadlock test requires non-transactional mode to work properly

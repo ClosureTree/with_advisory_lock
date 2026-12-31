@@ -196,6 +196,12 @@ class MySQLLockTest < GemTestCase
     end
   end
 
+  test 'mysql does not wait forever with a negative timeout' do
+    assert_queries_match(/GET_LOCK\(.*, 0\)/, include_schema: true) do
+      model_class.with_advisory_lock('negative', timeout_seconds: -1) {}
+    end
+  end
+
   test 'mysql uses native timeout instead of polling' do
     # This test verifies that MySQL bypasses Ruby-level polling
     # when timeout is specified, relying on GET_LOCK's native timeout
