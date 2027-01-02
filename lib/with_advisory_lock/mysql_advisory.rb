@@ -18,13 +18,14 @@ module WithAdvisoryLock
       # - timeout_seconds = nil: wait indefinitely
       # - timeout_seconds = 0: try once, no wait (0)
       # - timeout_seconds > 0: wait up to timeout_seconds
+      # - timeout_seconds < 0: already expired, try once as well
       #
       # Note: MySQL accepts -1 for infinite wait, but MariaDB does not.
       # Using a large value (1 year) for cross-compatibility.
       mysql_timeout = case timeout_seconds
                       when nil then 31_536_000 # 1 year in seconds
                       when 0 then 0
-                      else timeout_seconds.ceil
+                      else [timeout_seconds.ceil, 0].max
                       end
 
       execute_successful?("GET_LOCK(#{quote(lock_keys.first)}, #{mysql_timeout})")

@@ -112,7 +112,8 @@ module WithAdvisoryLock
     def blocking_lock_with_timeout(function, lock_keys, lock_name, timeout_seconds)
       transaction(requires_new: true) do
         previous_timeout = query_value('SHOW lock_timeout')
-        execute("SET LOCAL lock_timeout = '#{(timeout_seconds * 1000).to_i}ms'")
+        # Rounded up, because a lock_timeout of 0 means no timeout at all
+        execute("SET LOCAL lock_timeout = '#{(timeout_seconds * 1000).ceil}ms'")
         execute_advisory(function, lock_keys, lock_name, blocking: true)
         # SET LOCAL survives a released savepoint, so restore the outer value
         execute("SET LOCAL lock_timeout = #{quote(previous_timeout)}")

@@ -57,8 +57,9 @@ module WithAdvisoryLock
       shared = options.fetch(:shared, false)
       transaction = options.fetch(:transaction, false)
       blocking = options.fetch(:blocking, false)
-      # An explicit zero timeout means try-once, so blocking degrades to the try path
-      blocking = false if timeout_seconds&.zero?
+      # An explicit zero timeout means try-once, so blocking degrades to the try path.
+      # A negative one has already expired, the database must not wait for it either.
+      blocking = false if timeout_seconds && timeout_seconds <= 0
 
       lock_keys = lock_keys_for(lock_name)
 
