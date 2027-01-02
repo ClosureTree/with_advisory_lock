@@ -1,5 +1,12 @@
 ## Changelog
 
+## [8.0.3](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v8.0.2...with_advisory_lock/v8.0.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* don't wait forever with a negative timeout ([#158](https://github.com/ClosureTree/with_advisory_lock/issues/158)) ([8fe059c](https://github.com/ClosureTree/with_advisory_lock/commit/8fe059c7451f135e7b2856fd6cb305593dc744bc))
+
 ## [8.0.2](https://github.com/ClosureTree/with_advisory_lock/compare/with_advisory_lock/v8.0.1...with_advisory_lock/v8.0.2) (2026-12-30)
 
 
